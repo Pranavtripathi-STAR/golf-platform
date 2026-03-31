@@ -1,8 +1,10 @@
 "use client";
 import { useState, useEffect } from "react";
 import supabase from "../../lib/supabase";
+import { useRouter } from "next/navigation";
 
 export default function Dashboard() {
+  const router = useRouter();
   const [score, setScore] = useState("");
   const [scores, setScores] = useState([]);
   const [user, setUser] = useState(null);
@@ -45,6 +47,7 @@ export default function Dashboard() {
       user_id: user.id,
       score: Number(score),
     });
+    router.push("/admin");
 
     setScore("");
     fetchScores(user.id);
